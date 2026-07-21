@@ -1,0 +1,5 @@
+1. Mo CMD tai thu muc du an.
+2. Chay: npm config set registry https://registry.npmjs.org/
+3. Chay: npm install --include=dev --registry=https://registry.npmjs.org/
+4. Chay: npm run dev
+5. Mo: http://localhost:5173

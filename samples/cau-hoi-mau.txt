@@ -1,0 +1,19 @@
+Câu 1: Redis Sorted Set sử dụng giá trị nào để xác định thứ tự?
+A. Key
+B. Score
+C. Value
+D. TTL
+Đáp án: B
+Độ khó: EASY
+Chủ đề: Redis
+Điểm: 100
+
+Câu 2: Lệnh nào cộng thêm điểm cho một member trong ZSET?
+A. HINCRBY
+B. INCR
+C. ZINCRBY
+D. LPUSH
+Đáp án: C
+Độ khó: EASY
+Chủ đề: Redis
+Điểm: 100

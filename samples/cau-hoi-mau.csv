@@ -1,0 +1,3 @@
+content,optionA,optionB,optionC,optionD,correctAnswer,difficulty,category,score
+"Redis Sorted Set sử dụng giá trị nào để xác định thứ tự?",Key,Score,Value,TTL,B,EASY,Redis,100
+"Lệnh nào cộng thêm điểm cho member trong ZSET?",HINCRBY,INCR,ZINCRBY,LPUSH,C,EASY,Redis,100

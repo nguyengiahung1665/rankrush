@@ -1,0 +1,25 @@
+﻿ID,Chức năng,Thao tác,Kết quả mong đợi,Kết quả thực tế,Trạng thái
+TC01,Đăng ký email sai,Nhập email không có @ hoặc tên miền,Frontend và backend từ chối email không đúng định dạng,,Pending
+TC02,Xác nhận email không khớp,Nhập Email và Xác nhận email khác nhau,Không cho tạo tài khoản,,Pending
+TC03,Đăng ký tài khoản,POST /api/auth/register,Tạo user PENDING và gửi mã OTP email,,Pending
+TC04,Xác nhận email,POST /api/auth/verify-email,Mã đúng chuyển user thành ACTIVE và trả JWT,,Pending
+TC05,Mã email sai/ hết hạn,Nhập mã sai hoặc sau TTL,API trả 400 và không kích hoạt tài khoản,,Pending
+TC06,Gửi lại mã email,POST /api/auth/resend-verification,Gửi mã mới và áp dụng cooldown,,Pending
+TC07,Quên mật khẩu,POST /api/auth/forgot-password,Gửi mã OTP về email đăng ký,,Pending
+TC08,Đặt lại mật khẩu,POST /api/auth/reset-password,Mã đúng cập nhật passwordHash,,Pending
+TC09,Import CSV,Admin chọn samples/cau-hoi-mau.csv,Câu hỏi được tạo trong HASH và SET questions,,Pending
+TC10,Import PDF chữ,Admin chọn PDF theo đúng template,Đọc và import được các câu hợp lệ,,Pending
+TC11,Import PDF scan,Admin chọn PDF chỉ có ảnh,Hệ thống báo không tìm thấy nội dung và hướng dẫn OCR,,Pending
+TC12,Import file quá lớn,Upload file vượt giới hạn,API trả 413,,Pending
+TC13,Mở phòng,Admin POST /api/sessions/:id/start,Reset lượt thi và phát session:started,,Pending
+TC14,Bắt đầu lượt cá nhân,Player POST /api/game/:id/start,Tạo HASH session:id:progress:userId với startedAt,,Pending
+TC15,Tự chuyển câu,Player trả lời rồi nhấn Câu tiếp theo,Chuyển câu riêng cho player không chờ admin,,Pending
+TC16,Hai người tiến độ khác nhau,Player A ở câu 4 và Player B ở câu 2,Mỗi người nhận đúng câu theo progress riêng,,Pending
+TC17,Tính thời gian hoàn thành,Hoàn thành câu cuối,elapsedMs = finishedAt - startedAt và lưu completion ZSET,,Pending
+TC18,Tải lại khi đang thi,Refresh trình duyệt,Tiếp tục đúng câu kế tiếp và timer tổng không reset,,Pending
+TC19,Trả lời lặp,Gửi lại cùng câu hỏi,API trả 409 và điểm không tăng,,Pending
+TC20,Leaderboard trực tiếp,Hai trình duyệt đang mở,Điểm cập nhật qua ZINCRBY và Socket.IO không tải lại,,Pending
+TC21,Đánh giá sticker,Hoàn thành bài và chọn 1 trong 5 sticker,Lưu feedback vào Redis HASH và tăng count,,Pending
+TC22,Đổi đánh giá,Chọn sticker khác và gửi lại,Giảm count cũ tăng count mới không cộng trùng,,Pending
+TC23,Không đánh giá trước khi xong,POST feedback khi chưa FINISHED,API trả 409,,Pending
+TC24,100 cập nhật đồng thời,Chạy k6,Không mất điểm và đạt ngưỡng lỗi/response time,,Pending
